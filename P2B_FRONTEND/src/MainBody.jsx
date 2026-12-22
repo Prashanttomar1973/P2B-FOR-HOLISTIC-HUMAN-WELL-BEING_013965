@@ -8,20 +8,7 @@ const MainBody = ({ onExploreBiology, onExplorePsychology, onExplorePhilosophy, 
   const philosophyLogoPath = "/PhilosophyCardimage.png"; 
 
   return (
-    <div style={{
-      background: 'radial-gradient(circle at 20% 30%, #1e4d4a 0%, #0d2120 100%)', 
-      /* Optimized for single-view visibility */
-      height: 'calc(100vh - 68px)',
-      minHeight: '600px', // Fallback for very short screens
-      display: 'flex',
-      alignItems: 'center',
-      padding: '40px 0px', 
-      overflow: 'hidden',
-      color: '#fff',
-      position: 'relative',
-      marginBottom: '0px',
-      zIndex: 1
-    }}>
+    <div className="hero-section-root">
       {/* ADVANCED BACKGROUND ELEMENTS */}
       <div className="bg-glow" style={{ position: 'absolute', top: '10%', left: '5%', width: '400px', height: '400px', background: 'rgba(201, 166, 107, 0.08)', filter: 'blur(120px)', borderRadius: '50%', pointerEvents: 'none' }}></div>
       <div className="bg-glow-2" style={{ position: 'absolute', bottom: '5%', right: '5%', width: '300px', height: '300px', background: 'rgba(26, 188, 156, 0.05)', filter: 'blur(100px)', borderRadius: '50%', pointerEvents: 'none' }}></div>
@@ -30,16 +17,15 @@ const MainBody = ({ onExploreBiology, onExplorePsychology, onExplorePhilosophy, 
         <Row className="align-items-center g-0"> {/* FIX 4: g-0 added to prevent horizontal scroll gaps */}
           
           {/* LEFT SECTION: Speech Bubble & CTA */}
-          <Col lg={5} className="d-flex flex-column align-items-start mb-5 mb-lg-0" style={{ zIndex: 10 }}>
+          <Col lg={5} className="d-flex flex-column align-items-center align-items-lg-start mb-4 mb-lg-0 px-2 px-lg-0" style={{ zIndex: 10 }}>
             <div className="speech-bubble-container"
               style={{
                 background: "linear-gradient(145deg, rgba(61, 90, 90, 0.8), rgba(40, 60, 60, 0.6))",
                 backdropFilter: "blur(15px)",
                 border: "2px solid rgba(201, 166, 107, 0.5)",
                 borderRadius: "28px",
-                padding: "35px",
                 position: "relative",
-                marginBottom: "40px",
+                width: "100%",
                 maxWidth: "480px",
                 boxShadow: "0 25px 50px -12px rgba(0,0,0,0.5)",
                 animation: "fadeInLeft 1s ease-out"
@@ -81,25 +67,17 @@ const MainBody = ({ onExploreBiology, onExplorePsychology, onExplorePhilosophy, 
           </Col>
 
           {/* RIGHT SECTION: Venn Diagram & Staggered Cards */}
-          <Col lg={7} className="position-relative">
+          <Col lg={7} className="position-relative px-2 px-lg-0">
             <div style={{ position: 'relative', width: '100%', animation: 'float 6s ease-in-out infinite' }}>
               <div style={{ position: 'relative', width: '90%', marginLeft: 'auto' }} className="hero-img-wrapper">
-                <div style={{ position: 'absolute', right: '-25px', top: '25px', width: '100%', height: '100%', backgroundColor: 'rgba(243, 156, 18, 0.15)', borderRadius: '45px', zIndex: 0, filter: 'blur(2px)' }}></div>
-                <div style={{ position: 'absolute', right: '-12px', top: '12px', width: '100%', height: '100%', backgroundColor: 'rgba(26, 188, 156, 0.15)', borderRadius: '45px', zIndex: 0 }}></div>
+                <div className="d-none d-lg-block" style={{ position: 'absolute', right: '-25px', top: '25px', width: '100%', height: '100%', backgroundColor: 'rgba(243, 156, 18, 0.15)', borderRadius: '45px', zIndex: 0, filter: 'blur(2px)' }}></div>
+                <div className="d-none d-lg-block" style={{ position: 'absolute', right: '-12px', top: '12px', width: '100%', height: '100%', backgroundColor: 'rgba(26, 188, 156, 0.15)', borderRadius: '45px', zIndex: 0 }}></div>
                 
-                <div style={{
-                  borderRadius: '45px',
-                  overflow: 'hidden',
-                  border: '1px solid rgba(255,255,255,0.15)',
-                  position: 'relative',
-                  zIndex: 1,
-                  boxShadow: '0 40px 80px #724F80',
-                  background: 'linear-gradient(145deg, #083d60, #6e6710c7)'
-                }}>
+                <div className="hero-image-frame">
                   <img 
                     src={mainVennDiagramPath} 
                     alt="P2B Concept" 
-                    style={{ width: '100%', height: 'auto', maxHeight: '440px', objectFit: 'contain', display: 'block', padding: '10px' }}
+                    className="hero-venn-img"
                     onError={(e) => { e.target.src = "https://via.placeholder.com/800x500/1a3c3a/ffffff?text=Venn+Diagram"; }}
                   />
                 </div>
@@ -137,6 +115,43 @@ const MainBody = ({ onExploreBiology, onExplorePsychology, onExplorePhilosophy, 
         /* Global Reset to kill white edges */
         body, html { margin: 0; padding: 0; overflow-x: hidden; }
 
+        .hero-section-root {
+          background: radial-gradient(circle at 20% 30%, #1e4d4a 0%, #0d2120 100%);
+          min-height: calc(100vh - 64px);
+          display: flex;
+          align-items: center;
+          padding: 40px 0px;
+          overflow-x: clip;
+          color: #fff;
+          position: relative;
+          margin-bottom: 0px;
+          z-index: 1;
+        }
+
+        .speech-bubble-container {
+          padding: 35px;
+          margin-bottom: 40px;
+        }
+
+        .hero-image-frame {
+          border-radius: 45px;
+          overflow: hidden;
+          border: 1px solid rgba(255,255,255,0.15);
+          position: relative;
+          z-index: 1;
+          box-shadow: 0 40px 80px #724F80;
+          background: linear-gradient(145deg, #083d60, #6e6710c7);
+        }
+
+        .hero-venn-img {
+          width: 100%;
+          height: auto;
+          max-height: 440px;
+          object-fit: contain;
+          display: block;
+          padding: 10px;
+        }
+
         @keyframes fadeInLeft {
           from { opacity: 0; transform: translateX(-30px); }
           to { opacity: 1; transform: translateX(0); }
@@ -165,6 +180,7 @@ const MainBody = ({ onExploreBiology, onExplorePsychology, onExplorePhilosophy, 
           gap: 30px;
           margin-top: 50px;
           padding-right: 15px;
+          padding-bottom: 65px;
         }
 
         .card-unit {
@@ -172,14 +188,41 @@ const MainBody = ({ onExploreBiology, onExplorePsychology, onExplorePhilosophy, 
         }
 
         @media (max-width: 991px) {
+          .hero-section-root {
+            height: auto;
+            min-height: auto;
+            padding: 32px 8px 56px;
+          }
+          .speech-bubble-container {
+            padding: 24px 20px !important;
+            margin-bottom: 24px !important;
+          }
+          .hero-img-wrapper {
+            width: 100% !important;
+            margin: 0 auto !important;
+            max-width: 420px;
+          }
+          .hero-image-frame {
+            border-radius: 26px;
+            box-shadow: 0 20px 45px rgba(114, 79, 128, 0.55);
+          }
+          .hero-venn-img {
+            max-height: 290px;
+            padding: 6px;
+          }
           .cards-stack-container { 
             flex-direction: column; 
             align-items: center; 
-            margin-top: 40px;
-            gap: 20px;
+            margin-top: 28px;
+            gap: 14px;
+            padding-right: 0;
+            padding-bottom: 0;
           }
-          .card-unit { transform: translateY(0) !important; width: 100% !important; max-width: 260px; }
-          .hero-img-wrapper { width: 100% !important; }
+          .card-unit {
+            transform: none !important;
+            width: 100% !important;
+            max-width: 300px;
+          }
         }
 
         .card-unit:hover {

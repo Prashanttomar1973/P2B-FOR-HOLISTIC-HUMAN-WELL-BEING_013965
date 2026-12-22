@@ -177,7 +177,8 @@ const MainBody = ({ onExploreBiology, onExplorePsychology, onExplorePhilosophy, 
         .cards-stack-container {
           display: flex;
           justify-content: flex-end;
-          gap: 30px;
+          align-items: stretch;
+          gap: 20px;
           margin-top: 50px;
           padding-right: 15px;
           padding-bottom: 65px;
@@ -222,6 +223,7 @@ const MainBody = ({ onExploreBiology, onExplorePsychology, onExplorePhilosophy, 
             transform: none !important;
             width: 100% !important;
             max-width: 300px;
+            min-height: 80px !important;
           }
         }
 
@@ -245,13 +247,15 @@ const CategoryCard = ({ title, logo, yPos, delay, onClick }) => (
       animationDelay: delay,
       backgroundColor: '#e5d5b8',
       color: '#1a3c3a',
-      padding: '18px 24px',
+      padding: '16px 18px',
       borderRadius: '24px',
-      width: '230px',
+      width: '215px',
+      minHeight: '92px',
+      flexShrink: 0,
       border: '2px solid rgba(0,0,0,0.8)',
       display: 'flex',
       alignItems: 'center',
-      gap: '15px',
+      gap: '12px',
       boxShadow: '8px 8px 0px rgba(0,0,0,0.2)',
       transform: `translateY(${yPos})`,
       transition: 'all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)',

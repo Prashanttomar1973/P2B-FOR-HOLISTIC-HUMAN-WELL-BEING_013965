@@ -6,7 +6,11 @@
  *   - Local:      http://localhost:8080
  *   - Production: https://your-railway-app.up.railway.app
  */
-let rawBaseUrl = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080').trim();
+const defaultBaseUrl = import.meta.env.PROD
+  ? 'https://p2b-for-holistic-human-well-being-013965.onrender.com'
+  : 'http://localhost:8080';
+
+let rawBaseUrl = (import.meta.env.VITE_API_BASE_URL || defaultBaseUrl).trim();
 
 // Protocol auto-fix: agar URL ke aage https:// ya http:// nahi laga ho toh add karein
 if (rawBaseUrl && !rawBaseUrl.startsWith('http://') && !rawBaseUrl.startsWith('https://')) {
@@ -40,4 +44,12 @@ export const API_ENDPOINTS = {
 
   // Tutorials
   TUTORIALS:      `${BASE_URL}/api/tutorials`,
+
+  // Tracking
+  TRACK_PAGE:   `${BASE_URL}/api/track/page-visit`,
+  TRACK_EVENT:  `${BASE_URL}/api/track/event`,
+
+  // Admin
+  ADMIN_DASHBOARD: `${BASE_URL}/api/admin/dashboard`,
+  ADMIN_USER_ACTIVITY: (email) => `${BASE_URL}/api/admin/user/${email}/activity`,
 };

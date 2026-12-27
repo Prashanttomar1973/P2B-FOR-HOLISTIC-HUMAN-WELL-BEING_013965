@@ -12,6 +12,11 @@ const defaultBaseUrl = import.meta.env.PROD
 
 let rawBaseUrl = (import.meta.env.VITE_API_BASE_URL || defaultBaseUrl).trim();
 
+// Auto-migrate stale Railway URL (expired trial) to live Render backend in production
+if (import.meta.env.PROD && rawBaseUrl.includes('railway.app')) {
+  rawBaseUrl = 'https://p2b-for-holistic-human-well-being-013965.onrender.com';
+}
+
 // Protocol auto-fix: agar URL ke aage https:// ya http:// nahi laga ho toh add karein
 if (rawBaseUrl && !rawBaseUrl.startsWith('http://') && !rawBaseUrl.startsWith('https://')) {
   if (rawBaseUrl.startsWith('localhost')) {
